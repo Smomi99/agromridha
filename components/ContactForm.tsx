@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { contactSubjects } from "@/lib/content";
+import { contactSubjects, whatsapp, whatsappLink } from "@/lib/content";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -19,8 +19,14 @@ export default function ContactForm() {
       return;
     }
     const text = `নাম: ${n}\nমোবাইল: ${p}\nবিষয়: ${subject}\nবার্তা: ${message.trim()}`;
-    setStatus("ধন্যবাদ! বার্তাটি কপি করে মৃধা এগ্রো ফার্ম ফেসবুক পেজে পাঠান।");
-    navigator.clipboard?.writeText(text).catch(() => {});
+    const url = whatsappLink(text);
+    // নতুন ট্যাবে WhatsApp খুলুন; পপ-আপ আটকে গেলে এই ট্যাবেই খুলুন
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url;
+    setStatus(
+      `ধন্যবাদ! WhatsApp-এ আপনার বার্তা লেখা হয়ে গেছে, সেখানে Send চাপুন। WhatsApp না খুললে ${whatsapp.display} নম্বরে মেসেজ দিন।`,
+    );
   };
 
   return (
@@ -53,7 +59,7 @@ export default function ContactForm() {
         <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
       </label>
       <button className="btn main" type="submit">
-        বার্তা প্রস্তুত করুন
+        WhatsApp-এ পাঠান
       </button>
       <div role="status" aria-live="polite">
         {status && <div className="ok">{status}</div>}

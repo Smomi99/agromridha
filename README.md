@@ -19,6 +19,7 @@ npm start
 | What | File |
 |---|---|
 | Fish list, video episodes, tips, social links, contact subjects | `lib/content.ts` |
+| WhatsApp number (floating button, contact section, form) | `lib/content.ts` (`whatsapp`) |
 | Colours, layout, fonts | `app/globals.css` |
 | Page title / SEO description | `lib/content.ts` (`site`) and `app/layout.tsx` |
 | Owner photo | `public/owner.jpg` |

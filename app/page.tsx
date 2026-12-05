@@ -8,6 +8,7 @@ import Nav from "@/components/Nav";
 import Owner from "@/components/Owner";
 import Tips from "@/components/Tips";
 import VideoSeries from "@/components/VideoSeries";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

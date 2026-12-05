@@ -1,4 +1,5 @@
 import { socials } from "@/lib/content";
+import BrandIcon from "./BrandIcon";
 
 export default function Follow() {
   return (
@@ -10,12 +11,7 @@ export default function Follow() {
         <div className="socials">
           {socials.map((s) => (
             <a className="soc" key={s.name} href={s.url} target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="24" height="24" rx="6" fill={s.color} />
-                <g transform="translate(3.6 3.6) scale(.7)">
-                  <path d={s.icon} fill="#fff" fillRule="evenodd" />
-                </g>
-              </svg>
+              <BrandIcon color={s.color} path={s.icon} />
               <span>
                 {s.name}
                 <small>{s.label}</small>

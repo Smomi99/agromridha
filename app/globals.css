@@ -92,11 +92,21 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--sun);outline-off
 select option{color:#000}
 .ok{background:var(--sun);color:#2a1d00;border-radius:10px;padding:12px 14px;font-weight:600}
 .follow{display:flex;gap:14px;align-items:center;margin-top:24px;flex-wrap:wrap}
-.follow .pill{background:#ffffff14;border-radius:14px;padding:14px 18px;text-decoration:none}
+.follow .pill{display:flex;align-items:center;gap:14px;background:#ffffff14;border-radius:14px;padding:14px 18px;text-decoration:none;transition:background .15s}
+.follow .pill:hover,.follow .pill:focus-visible{background:#ffffff24;outline:none}
+.follow .pill:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.follow .pill svg{width:38px;height:38px;flex:none}
 .follow .pill small{font-size:14px;color:#cfe7e3}
+.follow .pill b{white-space:nowrap}
+
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 18px #0005;transition:transform .15s}
+.wa-float svg{width:32px;height:32px}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media print{.wa-float{display:none}}
 
 footer{background:#061d22;color:#9fbcb8;padding:24px max(5vw,16px);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-inline-end:72px}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 
 @media(max-width:900px){.tips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
