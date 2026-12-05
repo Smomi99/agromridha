@@ -1,0 +1,103 @@
+/* VOICE: warm, rural, trustworthy — a village fish farm proud of its ponds
+   IDEA: a sunlit pond seen from the bank, like a painted farm signboard
+   PICTURE: layered pond scene — sky, palms, water bands, fish moving below
+   COLOUR and TYPE: deep pond teal dominant, paddy green support, sun-yellow accent; Tiro Bangla titles, Hind Siliguri body
+   LAYOUT: full-bleed hero scene with name over it, then bands: পরিচিতি, পুকুর, মাছ, ভিডিও, টিপস, যোগাযোগ */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7faf6,#08191d);--ink:light-dark(#0f2a2e,#e6f2ef);--mute:light-dark(#4a6468,#9fbcb8);
+--pond:#0d4f5c;--pond2:#0a3d47;--paddy:light-dark(#2f7d3b,#5fb46c);--sun:#f5b928;--card:light-dark(#ffffff,#0f272c);--line:light-dark(#d8e6e2,#1f3d42);
+--title:var(--font-tiro),"Tiro Bangla",serif;--body:var(--font-hind),"Hind Siliguri",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{color:var(--mute);font-size:18px}
+
+nav{position:sticky;top:0;z-index:10;background:var(--pond2);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:var(--title);font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#d6ece8}
+.links a:hover,.links a:focus-visible{background:#ffffff1a;color:#fff;outline:none}
+
+.hero{position:relative;background:linear-gradient(#bfe6ef,#e9f6e4 62%);color:#0f2a2e;overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#0c2b38,#123a33 62%);color:#eaf6f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0c2b38,#123a33 62%);color:#eaf6f2}}
+.hero .txt{position:relative;z-index:2;padding:clamp(40px,7vw,96px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(44px,8vw,92px);line-height:1.02;margin-bottom:.15em}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--sun);color:#2a1d00}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scene{display:block;width:100%;height:auto;margin-top:-40px}
+.fish{animation:swim 14s linear infinite}
+.fish.b{animation-duration:19s;animation-delay:-7s}.fish.c{animation-duration:23s;animation-delay:-12s}
+@keyframes swim{from{transform:translateX(-160px)}to{transform:translateX(1360px)}}
+@media(prefers-reduced-motion:reduce){.fish{animation:none}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+
+.owner{background:var(--pond);color:#fff}.owner .lead{color:#d6ece8}.owner p{color:#e6f2ef}
+.ogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ophoto{margin:0;position:relative;max-width:420px}
+.ophoto::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--sun);border-radius:24px}
+.ophoto img{position:relative;display:block;width:100%;height:auto;border-radius:24px;background:#fff}
+.role{display:inline-block;background:var(--sun);color:#2a1d00;border-radius:999px;padding:4px 16px;font-weight:600;font-size:15px;margin-bottom:12px}
+@media(max-width:600px){.ogrid{grid-template-columns:minmax(0,1fr)}.ophoto{max-width:300px;margin-inline-end:18px}}
+
+.follow-sec{background:var(--sun);color:#2a1d00;text-align:center}
+.follow-sec .lead{color:#4a3a10;margin-inline:auto}.follow-sec h2{color:#2a1d00}
+.follow-sec .role{background:#2a1d00;color:var(--sun)}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:26px}
+.soc{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 18px;border-radius:16px;background:#fff;color:#14232a;text-decoration:none;font-weight:600;box-shadow:0 2px 0 #0002;transition:transform .15s}
+.soc:hover,.soc:focus-visible{transform:translateY(-2px);outline:3px solid #2a1d00;outline-offset:2px}
+.soc svg{width:34px;height:34px;flex:none}
+.soc small{display:block;font-weight:400;color:#56666b;font-size:13px}
+
+.alt{background:light-dark(#eaf3e6,#0c2226)}
+.fishgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:28px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.fc svg{width:100%;height:70px}
+.fc h3{font-size:20px;margin:6px 0 2px}.fc small{color:var(--mute);font-size:14px}
+
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.vhead .lead{margin:0}
+.eps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
+.ep{flex:0 0 min(280px,78vw);scroll-snap-align:start;background:var(--pond);color:#fff;border-radius:18px;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.ep .no{display:inline-block;background:var(--sun);color:#2a1d00;border-radius:8px;padding:2px 12px;font-weight:700;font-size:15px}
+.ep h3{margin:14px 0 6px;font-size:21px}.ep p{color:#cfe7e3;font-size:15px;margin:0}
+a.ep:hover,a.ep:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.arrows{display:flex;gap:8px;justify-content:flex-end}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.tip{border-top:4px solid var(--paddy);padding-top:14px}
+.tip h3{font-size:20px}
+.tip p{color:var(--mute);font-size:16px}
+
+.contact{background:var(--pond2);color:#fff}
+.contact .lead{color:#cfe7e3}
+form{display:grid;gap:14px;background:#ffffff10;border-radius:18px;padding:24px}
+label{font-size:15px;color:#d6ece8;display:grid;gap:6px}
+input,textarea,select{font:16px var(--body);padding:12px 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--sun);outline-offset:1px}
+select option{color:#000}
+.ok{background:var(--sun);color:#2a1d00;border-radius:10px;padding:12px 14px;font-weight:600}
+.follow{display:flex;gap:14px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.follow .pill{background:#ffffff14;border-radius:14px;padding:14px 18px;text-decoration:none}
+.follow .pill small{font-size:14px;color:#cfe7e3}
+
+footer{background:#061d22;color:#9fbcb8;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+@media(max-width:900px){.tips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.two,.tips{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}.scene{margin-top:-10px}}
